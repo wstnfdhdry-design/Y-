@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Letrero Free Fire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fondo de estrellas elegante y bonito que parpadea suavemente */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: blink 2.5s infinite ease-in-out;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.2; transform: scale(0.6); }
+            50% { opacity: 0.9; transform: scale(1.3); }
+        }
+
+        /* Estilo limpio, natural y sin deformaciones en las letras */
+        .free-fire-text {
+            font-family: 'Impact', sans-serif;
+            font-size: 13vw; /* Tamaño adaptable y fluido */
+            letter-spacing: 4px;
+            color: #e61919; /* Rojo normal, sólido y natural (sin neón) */
+            
+            text-transform: uppercase;
+            white-space: nowrap;
+            transform: scaleY(1.2); /* Alargado vertical sutil y estético */
+            
+            /* Sombra limpia para dar relieve y separar del fondo sin distorsionar las R */
+            text-shadow: 
+                0 4px 10px rgba(0, 0, 0, 0.9),
+                0 1px 2px rgba(0, 0, 0, 0.8);
+                
+            z-index: 1;
+            position: relative;
+            user-select: none;
+            -webkit-font-smoothing: antialiased; /* Máxima nitidez en iPhone */
+        }
+
+        /* Límite de tamaño para computadoras de escritorio */
+        @media (min-width: 1024px) {
+            .free-fire-text {
+                font-size: 8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor del fondo de estrellas -->
+    <div class="stars" id="star-container"></div>
+    
+    <!-- Letrero -->
+    <div class="free-fire-text">FREE FIRE</div>
+
+    <!-- Script para generar las estrellas de fondo -->
+    <script>
+        const container = document.getElementById('star-container');
+        const numberOfStars = 75; // Cantidad ideal para que luzca lleno de estrellas bonitas
+        
+        for (let i = 0; i < numberOfStars; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2.5 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = (Math.random() * 3) + 's';
+            star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            container.appendChild(star);
+        }
+    </script>
+</body>
+</html>
